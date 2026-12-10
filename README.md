@@ -24,7 +24,7 @@ personnes recensées, directement depuis un téléphone.
 
 | Choix du TP (énoncé) | Choix réel de ce dépôt | Pourquoi |
 |---|---|---|
-| Création via l'assistant Android Studio | **Fichiers Gradle écrits à la main** (`build.gradle`, `settings.gradle`...) | Même logique que pour `pom.xml` côté TP1 : écrire les fichiers directement est plus rapide, plus reproductible, et évite de dépendre d'un assistant graphique. |
+| Création via l'assistant Android Studio | **Fichiers Gradle écrits à la main** (`build.gradle.kts`, `settings.gradle.kts`...) | Même logique que pour `pom.xml` côté TP1 : écrire les fichiers directement est plus rapide, plus reproductible, et évite de dépendre d'un assistant graphique. |
 | `gradlew` / `gradlew.bat` (wrapper Gradle) | **Absents pour l'instant** — on utilise directement l'installation Gradle 8.14.3 déjà présente sur la machine (`~/.gradle/wrapper/dists/...`) | La génération du wrapper (`gradle wrapper`) s'est bloquée sur cette machine (mémoire très limitée pendant la session, cf. plus bas). Ouvrir le projet dans Android Studio régénère automatiquement un wrapper fonctionnel ; sinon, lancer `gradle wrapper --gradle-version 8.14.3` quand la machine a plus de RAM disponible. |
 | 4 écrans minimum | **5 écrans** (le 5e, Statistiques, fait partie du travail personnel) | Cf. barème : travail personnel noté en plus de la base. |
 
@@ -60,10 +60,10 @@ personnes recensées, directement depuis un téléphone.
 
 ```
 recense-pro-mobile/
-├── build.gradle / settings.gradle / gradle.properties   # Config Gradle (equivalent package.json)
+├── build.gradle.kts / settings.gradle.kts / gradle.properties   # Config Gradle (equivalent package.json), en Kotlin DSL
 ├── local.properties           # Chemin du SDK Android sur CETTE machine (non versionne)
 └── app/
-    ├── build.gradle            # Dependances du module app (Retrofit, Gson, RecyclerView...)
+    ├── build.gradle.kts        # Dependances du module app (Retrofit, Gson, RecyclerView...)
     └── src/main/
         ├── AndroidManifest.xml # Declare les ecrans (Activity) et permissions (ex. INTERNET)
         ├── res/                # Layouts XML (vues), strings, couleurs, themes, icone
@@ -117,6 +117,20 @@ recense-pro-mobile/
 | `DetailActivity` | Détail d'une personne, boutons Modifier / Supprimer |
 | `LocalisationActivity` | Liste des localisations + ajout + suppression (refusée si habitée, comme côté API) |
 | `StatsActivity` *(travail personnel)* | Nombre de personnes recensées, par région |
+
+### Captures d'écran
+
+| `MainActivity` | `FormActivity` |
+|---|---|
+| ![Écran principal](docs/screenshots/01_main.png) | ![Formulaire](docs/screenshots/02_form.png) |
+
+| `DetailActivity` | `LocalisationActivity` |
+|---|---|
+| ![Détail](docs/screenshots/03_detail.png) | ![Localisations](docs/screenshots/04_localisations.png) |
+
+| `StatsActivity` *(bonus)* |
+|---|
+| ![Statistiques](docs/screenshots/05_stats.png) |
 
 ## Scénarios de test manuels
 

@@ -14,4 +14,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "RecenseProMobile"
-include ':app'
+include(":app")
