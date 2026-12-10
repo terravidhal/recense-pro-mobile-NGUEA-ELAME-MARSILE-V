@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Sans cette permission, Android bloque tout appel reseau (meme vers localhost). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.RecensePro"
+        android:usesCleartextTraffic="true">
+        <!-- usesCleartextTraffic="true" : autorise le http:// (pas https) vers l'API locale.
+             A ne jamais faire ainsi en production (toujours https), mais indispensable ici
+             puisque l'API tourne en http sur la machine de dev. -->
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.FormActivity" android:exported="false" />
+        <activity android:name=".ui.DetailActivity" android:exported="false" />
+        <activity android:name=".ui.LocalisationActivity" android:exported="false" />
+        <activity android:name=".ui.StatsActivity" android:exported="false" />
+
+    </application>
+
+</manifest>

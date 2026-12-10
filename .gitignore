@@ -1,0 +1,15 @@
+# Build
+/build
+/app/build
+/.gradle
+
+# Local config (chemin du SDK propre a chaque machine)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Logs
+*.log
