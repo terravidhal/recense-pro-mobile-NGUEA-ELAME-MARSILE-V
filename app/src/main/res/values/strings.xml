@@ -21,6 +21,9 @@
     <string name="label_profession">Profession (optionnel)</string>
     <string name="label_nombre_enfants">Nombre d\'enfants</string>
     <string name="label_sexe">Sexe</string>
+    <string name="sexe_masculin">Masculin</string>
+    <string name="sexe_feminin">Féminin</string>
+    <string name="default_nombre_enfants">0</string>
     <string name="label_situation">Situation matrimoniale</string>
     <string name="label_region">Région</string>
     <string name="label_departement">Département</string>
