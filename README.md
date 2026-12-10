@@ -17,6 +17,7 @@ personnes recensées, directement depuis un téléphone.
 - [Concepts Android expliqués](#concepts-android-expliqués)
 - [Écrans de l'application](#écrans-de-lapplication)
 - [Scénarios de test manuels](#scénarios-de-test-manuels)
+- [Vidéo de démonstration](#vidéo-de-démonstration)
 - [Note de recherche : et avec MVVM ?](#note-de-recherche--et-avec-mvvm-)
 - [Dépannage](#dépannage)
 
@@ -156,6 +157,15 @@ personne (scénario 7), `DetailActivity` n'actualisait pas l'affichage car le ch
 données ne se faisait qu'au `onCreate()` de l'écran, jamais rappelé au retour depuis le
 formulaire. Correction : déplacement de l'appel réseau dans `onResume()`, qui s'exécute à
 chaque fois que l'écran redevient visible (cf. [cycle de vie d'une Activity](#concepts-android-expliqués)).
+
+## Vidéo de démonstration
+
+`docs/demo-recensement.mp4` (2 min 14, sous la limite de 3 minutes), enregistrée sur
+l'émulateur `Medium_Phone` avec `adb shell screenrecord`, contre l'API réelle (MySQL via
+Docker) : montre un recensement complet de bout en bout (formulaire rempli, personne
+créée et visible dans la liste), une tentative de recensement avec un **CNI déjà utilisé**
+(erreur 409 affichée telle que renvoyée par l'API), puis la **suppression** de cette
+personne avec confirmation.
 
 ## Note de recherche : et avec MVVM ?
 
